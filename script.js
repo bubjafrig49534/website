@@ -1,67 +1,40 @@
-// ===== Year =====
-document.getElementById('year').textContent = new Date().getFullYear();
+const $ = (id) => document.getElementById(id);
 
-// ===== Rotating hero title =====
-(function rotate() {
-  const el = document.getElementById('rotator');
-  if (!el) return;
-  const words = ['Marketer', 'Strategist', 'Writer', 'Cyclist', 'Problem-Solver', 'Pro Claude User'];
-  let i = 0;
-  setInterval(() => {
-    el.classList.add('swap');
-    setTimeout(() => {
-      i = (i + 1) % words.length;
-      el.textContent = words[i];
-      el.classList.remove('swap');
-    }, 400);
-  }, 2600);
-})();
+// Year in the footer
+$('year').textContent = new Date().getFullYear();
 
-// ===== Theme toggle (persisted) =====
-(function theme() {
-  const root = document.documentElement;
-  const btn = document.getElementById('themeToggle');
-  const saved = localStorage.getItem('theme');
-  // Midnight & Gold: default to the signature dark look unless the visitor chose otherwise
-  root.setAttribute('data-theme', saved || 'dark');
-  btn.addEventListener('click', () => {
-    const next = root.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
-    root.setAttribute('data-theme', next);
-    localStorage.setItem('theme', next);
-  });
-})();
+// Black/white switch (the saved choice is applied in each page's <head>)
+$('invert').addEventListener('click', () => {
+  const next = document.documentElement.dataset.mode === 'dark' ? 'light' : 'dark';
+  document.documentElement.dataset.mode = next;
+  try { localStorage.setItem('mode', next); } catch {}
+});
 
-// ===== Active section highlight in sidebar =====
-(function activeNav() {
-  const links = [...document.querySelectorAll('.sidebar__link')];
-  const map = new Map(links.map(l => [l.getAttribute('href').slice(1), l]));
-  const sections = [...map.keys()].map(id => document.getElementById(id)).filter(Boolean);
+// Latest blog post. Reads the blog's public feed on every visit, so a new post
+// shows up here by itself. If the feed can't be reached, the post written into
+// index.html stays.
+async function latestPost() {
+  const link = $('postLink');
+  if (!link) return;
+  const res = await fetch('https://blog.marchummel.com/feed.json', { cache: 'no-cache' });
+  if (!res.ok) return;
+  const { items = [] } = await res.json();
+  const post = items
+    .filter((p) => p.date_published && /^https:\/\/blog\.marchummel\.com\//.test(p.url))
+    .sort((a, b) => new Date(b.date_published) - new Date(a.date_published))[0];
+  if (!post) return;
 
-  const obs = new IntersectionObserver((entries) => {
-    entries.forEach(e => {
-      if (e.isIntersecting) {
-        links.forEach(l => l.classList.remove('is-active'));
-        map.get(e.target.id)?.classList.add('is-active');
-      }
-    });
-  }, { rootMargin: '-45% 0px -50% 0px', threshold: 0 });
+  const doc = new DOMParser().parseFromString(post.content_html || '', 'text/html');
+  const paras = [...doc.querySelectorAll('p')].map((p) => p.textContent.trim()).filter(Boolean);
+  const body = (paras.join(' ') || doc.body.textContent).replace(/\s+/g, ' ').trim();
+  const clip = (s, n) => (s.length <= n ? s : s.slice(0, s.lastIndexOf(' ', n)).replace(/[\s.,;:]+$/, '') + '…');
+  const [y, m, d] = post.date_published.slice(0, 10).split('-').map(Number);
 
-  sections.forEach(s => obs.observe(s));
-})();
-
-// ===== Reveal on scroll =====
-(function reveal() {
-  const items = document.querySelectorAll('.card, .tl-item, .proj, .skills__group, .section__title, .contact__lede');
-  items.forEach(el => el.classList.add('reveal'));
-
-  const obs = new IntersectionObserver((entries) => {
-    entries.forEach(e => {
-      if (e.isIntersecting) {
-        e.target.classList.add('in');
-        obs.unobserve(e.target);
-      }
-    });
-  }, { threshold: 0.15 });
-
-  items.forEach(el => obs.observe(el));
-})();
+  // Short micro.blog posts have no title, so their opening words stand in
+  link.textContent = post.title || clip(body, 80) || 'New post';
+  link.href = $('postRead').href = post.url;
+  $('postText').textContent = post.title || body.length > 80 ? clip(body, 230) : '';
+  $('postDate').textContent = new Date(y, m - 1, d).toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric' });
+  $('postDate').dateTime = post.date_published;
+}
+latestPost().catch(() => {});
