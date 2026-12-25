@@ -62,17 +62,10 @@ ul, ol { list-style: none; }
 /* Hero */
 .hero { padding-top: clamp(28px, 5vw, 64px); }
 .hero h1 { font-weight: 700; font-size: clamp(30px, 3.6vw, 50px); letter-spacing: -.045em; }
-.hero__row { display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 7fr); gap: 36px clamp(28px, 5vw, 80px); margin-top: clamp(28px, 4vw, 56px); }
-.hero__lede { font-size: clamp(17px, 1.45vw, 20px); line-height: 1.55; max-width: 34em; }
+.hero__text { margin-top: clamp(28px, 4vw, 48px); }
+.hero__lede { font-size: clamp(17px, 1.45vw, 20px); line-height: 1.55; max-width: 64ch; }
 .hero__lede + .hero__lede { margin-top: 1em; }
 .hero .actions { margin-top: 32px; }
-
-/* The idea grid (a still picture, drawn in index.html) */
-.bets { display: block; width: 100%; height: auto; }
-.bets .hit { fill: var(--ink); shape-rendering: crispEdges; }
-.bets .dot { fill: var(--mid); }
-.bets .miss { fill: none; stroke: var(--mid); stroke-width: .5; }
-.bets__cap { margin-top: 16px; max-width: 60ch; font-size: 14px; color: var(--mid); }
 
 /* Latest post */
 .latest { background: var(--ink); color: var(--bg); margin-top: var(--gap); }
@@ -180,7 +173,7 @@ ul, ol { list-style: none; }
 .brief__copy { display: inline-block; margin-top: 16px; text-decoration: underline; }
 
 @media (max-width: 860px) {
-  .split, .hero__row, .steps, .tools { grid-template-columns: minmax(0, 1fr); }
+  .split, .steps, .tools { grid-template-columns: minmax(0, 1fr); }
   .proj { grid-template-columns: minmax(0, 1fr) auto; }
   .proj span:nth-child(2) { grid-column: 1 / -1; grid-row: 2; }
   .portrait { max-width: 320px; }
