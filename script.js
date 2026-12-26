@@ -38,3 +38,32 @@ async function latestPost() {
   $('postDate').dateTime = post.date_published;
 }
 latestPost().catch(() => {});
+
+// Contact form. Sends through Formspree without leaving the page. If this script
+// doesn't run, the form still posts to Formspree the normal way.
+const form = $('contactForm');
+if (form) {
+  const status = $('contactStatus');
+  const topics = {
+    riff: 'I\u2019d like the password for the Riff demo.',
+    supply: 'I\u2019d like a walkthrough of Home Supply Predictor.',
+  };
+  const topic = topics[new URLSearchParams(location.search).get('about')];
+  if (topic && !form.message.value) form.message.value = topic + '\n\n';
+
+  form.addEventListener('submit', async (e) => {
+    e.preventDefault();
+    const button = form.querySelector('button');
+    button.disabled = true;
+    status.textContent = 'Sending\u2026';
+    try {
+      const res = await fetch(form.action, { method: 'POST', body: new FormData(form), headers: { Accept: 'application/json' } });
+      if (!res.ok) throw new Error(res.status);
+      form.reset();
+      status.textContent = 'Sent. Thanks, I\u2019ll get back to you.';
+    } catch {
+      status.textContent = 'That didn\u2019t send. Try again, or message me on LinkedIn.';
+    }
+    button.disabled = false;
+  });
+}
