@@ -3,10 +3,13 @@ const $ = (id) => document.getElementById(id);
 // Year in the footer
 $('year').textContent = new Date().getFullYear();
 
-// Black/white switch (the saved choice is applied in each page's <head>)
+// Dark mode button (the saved choice is applied in each page's <head>)
+const showMode = () => $('invert').setAttribute('aria-pressed', document.documentElement.dataset.mode === 'dark');
+showMode();
 $('invert').addEventListener('click', () => {
   const next = document.documentElement.dataset.mode === 'dark' ? 'light' : 'dark';
   document.documentElement.dataset.mode = next;
+  showMode();
   try { localStorage.setItem('mode', next); } catch {}
 });
 
