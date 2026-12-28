@@ -19,7 +19,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:ital,wght@0,400;0,600;1,400&family=Martian+Mono:wdth,wght@75,700..800&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="styles.css?v=20261228a" />
+  <link rel="stylesheet" href="styles.css?v=20261228c" />
 </head>
 <body>
   <header class="top wrap">
@@ -33,7 +33,10 @@
   </header>
 
   <main>
-    <section class="page-head wrap"><h1>Contact</h1></section>
+    <section class="page-head wrap">
+      <h1>Contact</h1>
+      <p id="contactIntro">Send me a message and I&rsquo;ll reply by email.</p>
+    </section>
     <section class="section wrap contact" style="padding-top:clamp(28px,4vw,56px)">
       <form class="form" id="contactForm" action="https://formspree.io/f/xwlbabde" method="post">
         <div class="form__row">
@@ -44,9 +47,10 @@
         <input class="form__trap" name="_gotcha" tabindex="-1" autocomplete="off" aria-hidden="true">
         <div class="actions">
           <button class="btn btn--primary" type="submit">Send</button>
+          <a class="btn" href="https://www.linkedin.com/in/marchummel/">LinkedIn</a>
         </div>
-        <p class="form__status" id="contactStatus" role="status"></p>
       </form>
+      <p class="form__status" id="contactStatus" role="status" tabindex="-1"></p>
     </section>
   </main>
 
@@ -57,6 +61,6 @@
     <a href="https://github.com/bubjafrig49534">GitHub</a>
   </div></footer>
 
-  <script src="script.js?v=20261227a"></script>
+  <script src="script.js?v=20261228c"></script>
 </body>
 </html>

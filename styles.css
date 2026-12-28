@@ -7,6 +7,7 @@
   --ink: #000;
   --mid: #565656;
   --line: #cfcfcf;
+  --field: #8c8c8c;
   --display: "Martian Mono", ui-monospace, "SF Mono", Menlo, monospace;
   --text: "IBM Plex Mono", ui-monospace, "SF Mono", Menlo, monospace;
   --gutter: clamp(16px, 4vw, 56px);
@@ -18,6 +19,7 @@
   --ink: #fff;
   --mid: #a8a8a8;
   --line: #3a3a3a;
+  --field: #767676;
 }
 
 * { box-sizing: border-box; margin: 0; padding: 0; min-width: 0; }
@@ -111,14 +113,17 @@ ul, ol { list-style: none; }
 .form__row { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 22px; }
 .form label { display: grid; gap: 8px; font-size: 15px; }
 .form input, .form textarea {
-  width: 100%; padding: 12px 14px; border: 2px solid var(--ink); border-radius: 0; background: var(--bg); color: var(--ink);
+  width: 100%; padding: 12px 14px; border: 1px solid var(--field); border-radius: 0; background: var(--bg); color: var(--ink);
   font: 400 16px/1.5 var(--text); -webkit-appearance: none; appearance: none;
 }
 .form textarea { resize: vertical; }
 .form button { border-radius: 0; }
 .form button:disabled { opacity: .5; cursor: default; }
 .form .form__trap { position: absolute; left: -9999px; width: 1px; }
-.form__status:empty { display: none; }
+.form[hidden] { display: none; }
+.form__status { margin-top: 22px; }
+.form__status:focus { outline: none; }
+.form[hidden] + .form__status { margin-top: 0; font-size: 18px; }
 .footer { display: flex; flex-wrap: wrap; gap: 4px 22px; margin-top: var(--gap); padding-block: 20px 36px; border-top: 2px solid var(--ink); font-size: 15px; }
 .footer span { margin-right: auto; }
 .footer a { padding-block: 6px; }

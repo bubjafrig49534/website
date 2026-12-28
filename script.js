@@ -63,7 +63,9 @@ if (form) {
       const res = await fetch(form.action, { method: 'POST', body: new FormData(form), headers: { Accept: 'application/json' } });
       if (!res.ok) throw new Error(res.status);
       form.reset();
+      form.hidden = $('contactIntro').hidden = true;
       status.textContent = 'Sent. Thanks, I\u2019ll get back to you.';
+      status.focus();
     } catch {
       status.textContent = 'That didn\u2019t send. Try again, or message me on LinkedIn.';
     }
