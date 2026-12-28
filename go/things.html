@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<meta name="referrer" content="no-referrer">
+<title>Things</title>
+<style>
+  :root { color-scheme: light dark; }
+  body { margin: 0; min-height: 100vh; min-height: 100dvh; display: grid; place-items: center; background: Canvas; color: CanvasText; font-family: ui-monospace, Menlo, monospace; }
+  a { padding: 20px 32px; border: 2px solid; color: inherit; text-decoration: none; font-size: 20px; }
+  [hidden] { display: none; }
+</style>
+</head>
+<body>
+<a id="run" hidden>Open in Things</a>
+<p id="none">Nothing to open.</p>
+<script>
+  // Shows one to-do in Things: /go/things.html#<to-do ID>. The ID stays in the browser, since the part after # is never sent to the server.
+  // Only letters and digits get through, so a link here can only show a to-do, never add or change one.
+  (function () {
+    var id = location.hash.slice(1), run = document.getElementById("run");
+    if (!/^[A-Za-z0-9]{20,24}$/.test(id)) return;
+    run.href = "things:///show?id=" + id;
+    run.hidden = false;
+    document.getElementById("none").hidden = true;
+    // Opens once per tab. A reload or a restored tab only shows the button.
+    var entry = performance.getEntriesByType("navigation")[0];
+    if (entry && entry.type !== "navigate") return;
+    try {
+      if (sessionStorage.getItem("ran:" + id)) return;
+      sessionStorage.setItem("ran:" + id, "1");
+    } catch (e) {}
+    location.href = run.href;
+  })();
+</script>
+</body>
+</html>
