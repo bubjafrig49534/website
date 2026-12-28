@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Food</title>
+<style>
+  :root { color-scheme: light dark; }
+  body { margin: 0; min-height: 100vh; min-height: 100dvh; display: grid; place-items: center; background: Canvas; color: CanvasText; font-family: ui-monospace, Menlo, monospace; }
+  a { padding: 20px 32px; border: 2px solid; color: inherit; text-decoration: none; font-size: 20px; }
+</style>
+</head>
+<body>
+<a id="run" href="shortcuts://run-shortcut?name=Food">Run Food</a>
+<script>
+  // Opens the iOS shortcut once per tab. A reload or a restored tab only shows the button, so it never runs twice by accident.
+  (function () {
+    var entry = performance.getEntriesByType("navigation")[0];
+    if (entry && entry.type !== "navigate") return;
+    try {
+      if (sessionStorage.getItem("ran:Food")) return;
+      sessionStorage.setItem("ran:Food", "1");
+    } catch (e) {}
+    location.href = document.getElementById("run").href;
+  })();
+</script>
+</body>
+</html>
