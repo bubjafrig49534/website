@@ -8,6 +8,7 @@
   --mid: #565656;
   --line: #cfcfcf;
   --field: #8c8c8c;
+  --bullet: #b0b0b0;
   --display: "Martian Mono", ui-monospace, "SF Mono", Menlo, monospace;
   --text: Roboto, "Helvetica Neue", Arial, sans-serif;
   --mono: "IBM Plex Mono", ui-monospace, "SF Mono", Menlo, monospace;
@@ -90,7 +91,7 @@ time { font-family: var(--mono); font-size: 15px; }
 .steps p + p { margin-top: 1em; }
 .steps ul { margin-top: 14px; display: grid; gap: 8px; }
 .steps li { padding-left: 1.6em; text-indent: -1.6em; }
-.steps li::before { content: "■"; display: inline-block; width: 1.6em; text-indent: 0; font-size: 1em; }
+.steps li::before { content: "■"; display: inline-block; width: 1.6em; text-indent: 0; font-size: 1em; color: var(--bullet); }
 
 /* Rows: jobs and projects */
 .rows > li { border-top: 1px solid var(--line); }
@@ -109,7 +110,7 @@ time { font-family: var(--mono); font-size: 15px; }
 .tools { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 36px clamp(24px, 4vw, 64px); }
 .tools h3 { margin-bottom: 12px; }
 .tools li { padding-left: 1.2em; position: relative; }
-.tools li::before { content: "–"; position: absolute; left: 0; }
+.tools li::before { content: "–"; position: absolute; left: 0; color: var(--bullet); }
 
 /* Contact + footer */
 .contact { padding-bottom: 24px; }
@@ -162,7 +163,7 @@ time { font-family: var(--mono); font-size: 15px; }
 .case code { font: 400 .92em/1 var(--mono); background: var(--ink); color: var(--bg); padding: 0 .3em; }
 .case-list { display: grid; gap: 16px; margin-bottom: 16px; }
 .case-list li { padding-left: 1.8em; position: relative; }
-.case-list li::before { content: "■"; position: absolute; left: 0; }
+.case-list li::before { content: "■"; position: absolute; left: 0; color: var(--bullet); }
 .case-table-wrap { overflow-x: auto; margin: 8px 0 24px; }
 .case-table { width: 100%; border-collapse: collapse; font-size: 15px; }
 .case-table th, .case-table td { text-align: left; vertical-align: top; padding: 12px 20px 12px 0; border-bottom: 1px solid var(--line); }
