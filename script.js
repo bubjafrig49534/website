@@ -3,15 +3,19 @@ const $ = (id) => document.getElementById(id);
 // Year in the footer
 $('year').textContent = new Date().getFullYear();
 
-// Dark mode button (the saved choice is applied in each page's <head>)
+// Dark mode button. The choice is saved in a cookie that marchummel.com and blog.marchummel.com
+// share; applyMode, in each page's <head>, reads it.
+const cookieScope = location.hostname.endsWith('marchummel.com') ? '; domain=marchummel.com; secure' : '';
 const showMode = () => $('invert').setAttribute('aria-pressed', document.documentElement.dataset.mode === 'dark');
 showMode();
 $('invert').addEventListener('click', () => {
   const next = document.documentElement.dataset.mode === 'dark' ? 'light' : 'dark';
+  document.cookie = `mode=${next}; path=/; max-age=31536000; samesite=lax${cookieScope}`;
   document.documentElement.dataset.mode = next;
   showMode();
-  try { localStorage.setItem('mode', next); } catch {}
 });
+// Going back to a page the browser kept in memory: pick up a change made since
+addEventListener('pageshow', (e) => { if (e.persisted) { applyMode(); showMode(); } });
 
 // Latest blog post. Reads the blog's public feed on every visit, so a new post
 // shows up here by itself. If the feed can't be reached, the post written into

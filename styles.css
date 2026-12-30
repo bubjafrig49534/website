@@ -10,6 +10,7 @@
   --field: #8c8c8c;
   --bullet: #b0b0b0;
   --yellow: #e9ae1f;
+  --band: #000;
   --display: "IBM Plex Mono", ui-monospace, "SF Mono", Menlo, monospace;
   --text: Roboto, "Helvetica Neue", Arial, sans-serif;
   --mono: "IBM Plex Mono", ui-monospace, "SF Mono", Menlo, monospace;
@@ -24,6 +25,7 @@
   --line: #3a3a3a;
   --field: #767676;
   --yellow: #e3a922;
+  --band: #1a1a1a;
 }
 
 * { box-sizing: border-box; margin: 0; padding: 0; min-width: 0; }
@@ -58,7 +60,7 @@ time { font-family: var(--mono); font-size: 15px; }
 .top a, .top button { font: 400 15px/1 var(--mono); padding-block: 14px; text-decoration: none; }
 .top a:hover, .top button:hover, .top [aria-current] { text-decoration: underline; text-underline-offset: .35em; }
 .top .name { font: 700 15px/1 var(--display); letter-spacing: -.02em; margin-right: auto; white-space: nowrap; }
-.top button { background: none; border: 0; color: inherit; cursor: pointer; }
+.top button { background: none; border: 0; color: inherit; cursor: pointer; -webkit-tap-highlight-color: transparent; }
 
 /* Buttons */
 .btn {
@@ -78,7 +80,7 @@ time { font-family: var(--mono); font-size: 15px; }
 .hero .actions { margin-top: 32px; }
 
 /* Latest post */
-.latest { background: var(--ink); color: var(--bg); margin-top: var(--gap); }
+.latest { background: var(--band); color: #fff; margin-top: var(--gap); }
 .latest .wrap { padding-block: clamp(40px, 6vw, 88px); }
 .latest .split { align-items: start; }
 .latest h2 { font-size: 18px; letter-spacing: -.02em; line-height: 1.3; }
@@ -155,7 +157,7 @@ time { font-family: var(--mono); font-size: 15px; }
 .case-meta { display: grid; gap: 14px; margin-top: 32px; }
 .case-meta li { position: relative; padding-left: 8.5em; max-width: 80ch; }
 .case-meta li span { position: absolute; left: 0; font-weight: 600; }
-.shot { background: var(--ink); margin-top: clamp(40px, 6vw, 80px); padding: clamp(28px, 6vw, 80px) var(--gutter); display: grid; grid-template-columns: minmax(0, 1fr); justify-items: center; }
+.shot { background: var(--band); margin-top: clamp(40px, 6vw, 80px); padding: clamp(28px, 6vw, 80px) var(--gutter); display: grid; grid-template-columns: minmax(0, 1fr); justify-items: center; }
 .case { max-width: 74ch; margin-inline: auto; padding-top: clamp(48px, 7vw, 88px); }
 .case h2 { font-size: clamp(22px, 2.4vw, 30px); margin: 56px 0 16px; }
 .case h2:first-child { margin-top: 0; }
