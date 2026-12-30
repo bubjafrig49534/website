@@ -1,4 +1,4 @@
-/* marchummel.com: black and white. Two typefaces:
+/* marchummel.com: black and white, with yellow on the main button only. Two typefaces:
    IBM Plex Mono for headings (bold), the menu, dates, footer and code; Roboto for text. */
 
 :root {
@@ -9,6 +9,7 @@
   --line: #cfcfcf;
   --field: #8c8c8c;
   --bullet: #b0b0b0;
+  --yellow: #e9ae1f;
   --display: "IBM Plex Mono", ui-monospace, "SF Mono", Menlo, monospace;
   --text: Roboto, "Helvetica Neue", Arial, sans-serif;
   --mono: "IBM Plex Mono", ui-monospace, "SF Mono", Menlo, monospace;
@@ -22,6 +23,7 @@
   --mid: #a8a8a8;
   --line: #3a3a3a;
   --field: #767676;
+  --yellow: #e3a922;
 }
 
 * { box-sizing: border-box; margin: 0; padding: 0; min-width: 0; }
@@ -63,8 +65,8 @@ time { font-family: var(--mono); font-size: 15px; }
   display: inline-block; padding: 14px 20px; border: 2px solid var(--ink);
   font: 600 15px/1.2 var(--text); text-decoration: none; background: var(--bg); color: var(--ink); cursor: pointer;
 }
-.btn--primary, .btn:hover { background: var(--ink); color: var(--bg); }
-.btn--primary:hover { background: var(--bg); color: var(--ink); }
+.btn--primary { background: var(--yellow); border-color: var(--yellow); color: #000; }
+.btn:hover { background: var(--ink); border-color: var(--ink); color: var(--bg); }
 .actions { display: flex; flex-wrap: wrap; gap: 12px; }
 
 /* Hero */
